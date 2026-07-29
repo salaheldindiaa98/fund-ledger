@@ -50,6 +50,1588 @@ header p{margin:6px 0 0;font-size:0.82rem;color:#A8B5BD;font-weight:400;}
 .hero-delta.pos{background:var(--gain-soft);color:var(--gain);}
 .hero-delta.neg{background:var(--loss-soft);color:var(--loss);}
 .hero-delta.neutral{background:var(--paper-alt);color:var(--ink-muted);}
+.hero-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.hero-row::-webkit-scrollbar{display:none;}
+.hero-chip{flex:0 0 auto;background:var(--paper-alt);border-radius:12px;padding:10px 14px;min-width:92px;text-align:center;}
+.hero-chip .label{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;margin-bottom:3px;}
+.hero-chip .value{font-size:0.92rem;font-weight:700;color:var(--ink);}
+.hero-chip .value.pos{color:var(--gain);}
+.hero-chip .value.neg{color:var(--loss);}
+.hero-chip.accent{background:var(--gain-soft);}
+.hero-chip.accent .value{color:var(--gain);}
+
+.alloc-heading{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);font-weight:700;margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--line-light);}
+.alloc-track{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line-light);}
+.alloc-seg{height:100%;transition:width 0.4s ease;}
+.alloc-seg:not(:last-child){border-right:1.5px solid #fff;}
+
+main{padding:20px 16px;max-width:760px;margin:0 auto;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin:28px 4px 12px;}
+.section-title{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-muted);font-weight:700;margin:0;}
+.section-count{font-size:0.7rem;color:var(--ink-muted);background:var(--paper-alt);padding:3px 10px;border-radius:12px;font-weight:600;}
+.date-toggle-btn{background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);padding:5px 12px;border-radius:14px;font-size:0.7rem;font-weight:600;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.date-toggle-btn:active{background:var(--paper-alt);}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-sm);transition:box-shadow 0.2s ease;}
+.card:hover{box-shadow:var(--shadow);}
+
+.hrow{border-bottom:1px solid var(--line-light);}
+.hrow:last-child{border-bottom:none;}
+.hrow.closed{opacity:0.7;}
+.hrow-main{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.hrow-main:active{background:var(--paper-alt);}
+.hrow-left{flex:1;min-width:0;}
+.hrow-name{font-weight:700;font-size:0.9rem;color:var(--ink);letter-spacing:-0.1px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hrow-sub{font-size:0.72rem;color:var(--ink-muted);margin-top:2px;}
+.hrow-right{text-align:right;flex-shrink:0;}
+.hrow-pl{font-size:0.86rem;font-weight:700;color:var(--ink);}
+.hrow-pl.pos{color:var(--gain);}
+.hrow-pl.neg{color:var(--loss);}
+.hrow-pct{display:inline-block;font-size:0.68rem;font-weight:700;padding:1px 8px;border-radius:10px;margin-top:2px;}
+.hrow-pct.pos{background:var(--gain-soft);color:var(--gain);}
+.hrow-pct.neg{background:var(--loss-soft);color:var(--loss);}
+.hrow-pct.neutral{background:var(--gold-soft);color:var(--gold);}
+.hrow-pct.closed{background:#E8E8E8;color:var(--ink-muted);}
+.hrow-chevron{color:var(--ink-muted);font-size:1.1rem;flex-shrink:0;transition:transform 0.2s ease;}
+.hrow.expanded .hrow-chevron{transform:rotate(90deg);}
+.hrow-expand{padding:0 14px 14px;}
+
+.nav-input-wrap{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-light);justify-content:flex-end;}
+.nav-input-wrap label{font-size:0.7rem;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;}
+.nav-input{width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;font-size:0.85rem;text-align:right;background:var(--paper);transition:border-color 0.2s;color:var(--ink);}
+.nav-input:focus{outline:none;border-color:var(--navy);}
+
+.holding-details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.hd-item{text-align:center;}
+.hd-item .hd-label{font-size:0.62rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;font-weight:700;}
+.hd-item .hd-value{font-size:0.82rem;font-weight:700;color:var(--ink);}
+.hd-item .hd-value.pos{color:var(--gain);}
+.hd-item .hd-value.neg{color:var(--loss);}
+
+.toggle-closed{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 4px;}
+.toggle-closed button{background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);padding:8px 16px;border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+.toggle-closed button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+.tx-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.analytics-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px;position:relative;display:block;}
+.tx-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.8rem;min-width:640px;}
+.tx-table th{text-align:right;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;color:var(--ink-muted);border-bottom:1.5px solid var(--line);letter-spacing:0.04em;font-weight:700;background:var(--paper-alt);position:sticky;top:0;z-index:1;cursor:pointer;user-select:none;white-space:nowrap;}
+.tx-table th:hover{background:var(--line-light);}
+.tx-table th.sort-asc::after{content:" ▲";font-size:0.6rem;}
+.tx-table th.sort-desc::after{content:" ▼";font-size:0.6rem;}
+.tx-table th:first-child,.tx-table td:first-child{text-align:left;padding-left:16px;}
+.tx-table th:last-child,.tx-table td:last-child{padding-right:16px;}
+.tx-table td{padding:12px 8px;border-bottom:1px solid var(--line-light);vertical-align:middle;}
+.tx-table tr:last-child td{border-bottom:none;}
+.tx-table tr:hover td{background:var(--paper-alt);}
+.tx-fund{font-weight:700;font-size:0.88rem;color:var(--ink);}
+.tx-date{font-size:0.72rem;color:var(--ink-muted);margin-top:2px;}
+.type-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.68rem;font-weight:700;letter-spacing:0.02em;}
+.type-buy{background:var(--gain-soft);color:var(--gain);}
+.type-sell{background:var(--loss-soft);color:var(--loss);}
+.tx-pl-cell{text-align:right;}
+.tx-pl-amount{font-weight:700;font-size:0.85rem;}
+.tx-pl-amount.pos{color:var(--gain);}
+.tx-pl-amount.neg{color:var(--loss);}
+.tx-pl-pct{font-size:0.7rem;color:var(--ink-muted);}
+.del-btn{background:none;border:none;color:var(--ink-muted);cursor:pointer;font-size:1rem;padding:4px 8px;border-radius:6px;transition:all 0.15s;}
+.del-btn:hover{background:var(--loss-soft);color:var(--loss);}
+
+.empty-state{text-align:center;padding:48px 20px;color:var(--ink-muted);}
+.empty-state h3{margin:0 0 6px;font-size:1rem;color:var(--ink-soft);}
+.empty-state p{margin:0;font-size:0.82rem;}
+
+.toolbar{display:flex;gap:10px;margin:8px 4px 0;}
+.toolbar button{flex:1;padding:11px;font-size:0.78rem;border-radius:var(--radius-sm);border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;font-weight:600;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.toolbar button:hover{border-color:var(--navy);color:var(--navy);background:var(--paper-alt);}
+.toolbar button.primary{background:var(--navy);color:#F5F2EA;border-color:var(--navy);}
+.toolbar button.primary:hover{background:var(--navy-2);}
+
+.fab{position:fixed;right:18px;bottom:88px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#F5F2EA;border:none;font-size:1.6rem;cursor:pointer;box-shadow:0 6px 20px rgba(30,51,66,0.35);display:flex;align-items:center;justify-content:center;z-index:50;transition:transform 0.15s,box-shadow 0.15s;}
+.fab:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,51,66,0.45);}
+.fab:active{transform:scale(0.95);}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(20,26,24,0.55);display:none;align-items:flex-end;justify-content:center;z-index:100;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--paper);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:24px 20px 32px;max-height:90vh;overflow-y:auto;animation:slideUp 0.25s ease-out;}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal h2{margin:0 0 18px;font-size:1.15rem;color:var(--navy);font-weight:700;}
+.field{margin-bottom:15px;}
+.field label{display:block;font-size:0.72rem;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;}
+.field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:0.95rem;background:#fff;color:var(--ink);transition:border-color 0.2s;}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy);}
+.type-toggle{display:flex;gap:8px;}
+.type-toggle button{flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:0.88rem;cursor:pointer;color:var(--ink-muted);transition:all 0.15s;}
+.type-toggle button.active-buy{background:var(--gain-soft);border-color:var(--gain);color:var(--gain);}
+.type-toggle button.active-sell{background:var(--loss-soft);border-color:var(--loss);color:var(--loss);}
+.fee-row{display:flex;align-items:center;gap:8px;}
+.fee-row input{flex:1;}
+.auto-btn{padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:0.72rem;color:var(--ink-muted);cursor:pointer;white-space:nowrap;font-weight:600;transition:all 0.15s;}
+.auto-btn.active{background:var(--gain-soft);color:var(--gain);border-color:var(--gain);}
+.computed-amount{background:var(--paper-alt);border-radius:10px;padding:14px 16px;font-size:0.85rem;color:var(--ink-soft);margin-bottom:14px;line-height:1.7;}
+.computed-amount .tnum{color:var(--ink);font-weight:700;}
+.modal-actions{display:flex;gap:10px;margin-top:8px;}
+.btn{flex:1;padding:14px;border-radius:10px;border:none;font-size:0.92rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.btn-primary{background:var(--navy);color:#F5F2EA;}
+.btn-primary:hover{background:var(--navy-2);}
+.btn-secondary{background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);}
+.btn-secondary:hover{background:var(--paper-alt);}
+.err-msg{color:var(--loss);font-size:0.8rem;margin-top:-8px;margin-bottom:12px;padding:8px 12px;background:var(--loss-soft);border-radius:8px;display:none;font-weight:600;}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:6px 0 12px;z-index:40;box-shadow:0 -2px 10px rgba(0,0,0,0.04);}
+.bottom-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--ink-muted);cursor:pointer;font-size:0.65rem;font-weight:600;padding:6px 0;transition:color 0.15s;text-decoration:none;}
+.bottom-nav-item svg{width:22px;height:22px;opacity:0.6;transition:opacity 0.15s;}
+.bottom-nav-item.active{color:var(--navy);}
+.bottom-nav-item.active svg{opacity:1;}
+.bottom-nav-item:hover{color:var(--navy-2);}
+
+.analytics-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#F5F2EA;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;gap:8px;}
+.analytics-header h1{margin:0;font-size:1.2rem;font-weight:700;}
+.back-btn{background:rgba(255,255,255,0.12);border:none;color:#F5F2EA;padding:8px 14px;border-radius:10px;font-size:0.8rem;cursor:pointer;font-weight:600;transition:background 0.15s;display:flex;align-items:center;gap:6px;}
+.back-btn:hover{background:rgba(255,255,255,0.22);}
+
+.analytics-grid{display:grid;grid-template-columns:1fr;gap:14px;padding:16px 16px 24px;max-width:760px;margin:0 auto;overflow-x:hidden;}
+@media(min-width:640px){.analytics-grid{grid-template-columns:1fr 1fr;}}
+
+.analytics-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);overflow:hidden;max-width:100%;}
+.analytics-card h3{margin:0 0 14px;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);font-weight:700;display:flex;align-items:center;gap:8px;}
+.analytics-card h3::after{content:"";flex:1;height:1px;background:var(--line-light);}
+
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-light);}
+.metric-row:last-child{border-bottom:none;}
+.metric-label{font-size:0.8rem;color:var(--ink-soft);font-weight:500;}
+.metric-value{font-size:0.95rem;font-weight:700;}
+
+.big-metric{text-align:center;padding:16px 0;}
+.big-metric .bm-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);font-weight:700;margin-bottom:8px;}
+.big-metric .bm-value{font-size:2rem;font-weight:800;letter-spacing:-0.5px;}
+.big-metric .bm-sub{font-size:0.82rem;margin-top:4px;font-weight:600;}
+
+.progress-track{height:8px;background:var(--line-light);border-radius:4px;overflow:hidden;margin:8px 0;}
+.progress-fill{height:100%;border-radius:4px;transition:width 0.6s ease;}
+.progress-fill.pos{background:linear-gradient(90deg,var(--gain-bg),var(--gain));}
+.progress-fill.neg{background:linear-gradient(90deg,var(--loss-bg),var(--loss));}
+
+.holding-analytics-row{padding:14px 0;border-bottom:1px solid var(--line-light);}
+.holding-analytics-row:last-child{border-bottom:none;}
+.holding-analytics-row .holding-name{font-weight:700;font-size:0.92rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.holding-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.holding-metric{text-align:center;}
+.holding-metric .hm-label{color:var(--ink-muted);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.03em;font-weight:600;}
+.holding-metric .hm-value{font-size:0.82rem;font-weight:700;}
+
+.tx-analytics-row{padding:12px 0;border-bottom:1px solid var(--line-light);}
+.tx-analytics-row:last-child{border-bottom:none;}
+.tx-analytics-row .tx-name{font-weight:700;font-size:0.88rem;margin-bottom:2px;}
+.tx-analytics-row .tx-date{font-size:0.7rem;color:var(--ink-muted);margin-bottom:6px;}
+.tx-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.tx-metric{font-size:0.75rem;}
+.tx-metric .txm-label{color:var(--ink-muted);font-size:0.68rem;}
+.tx-metric .txm-value{font-weight:700;}
+
+.xirr-note{font-size:0.72rem;color:var(--ink-muted);margin-top:10px;font-style:italic;padding:10px;background:var(--paper-alt);border-radius:8px;line-height:1.5;}
+
+.analytics-table{width:auto;min-width:640px;border-collapse:separate;border-spacing:0;font-size:0.78rem;}
+.analytics-table th{text-align:right;padding:8px 6px;font-size:0.65rem;color:var(--ink-muted);border-bottom:1.5px solid var(--line);font-weight:700;text-transform:uppercase;letter-spacing:0.03em;background:var(--paper-alt);cursor:pointer;user-select:none;white-space:nowrap;}
+.analytics-table th:hover{background:var(--line-light);}
+.analytics-table th.sort-asc::after{content:" ▲";font-size:0.6rem;}
+.analytics-table th.sort-desc::after{content:" ▼";font-size:0.6rem;}
+.analytics-table th:first-child,.analytics-table td:first-child{text-align:left;}
+.analytics-table td{padding:8px 6px;border-bottom:1px solid var(--line-light);vertical-align:middle;}
+.analytics-table tr:last-child td{border-bottom:none;}
+.analytics-table tr:hover td{background:var(--paper-alt);}
+
+.pl-badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:0.7rem;font-weight:700;}
+.pl-pos{background:var(--gain-soft);color:var(--gain);}
+.pl-neg{background:var(--loss-soft);color:var(--loss);}
+
+.donut-wrap{display:flex;align-items:center;justify-content:center;padding:16px 0;}
+.donut-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;}
+.donut-legend-item{display:flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--ink-soft);font-weight:500;}
+.donut-dot{width:8px;height:8px;border-radius:50%;}
+
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px;font-size:0.85rem;font-weight:600;opacity:0;pointer-events:none;transition:all 0.3s ease;z-index:200;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media print{
+  body{padding-bottom:0;background:#fff;}
+  .bottom-nav,.fab,.toolbar,.modal-overlay,.del-btn,header::after{display:none !important;}
+  header{border-radius:0;padding:20px;}
+  .hero-card{margin:16px;box-shadow:none;border:1px solid #ddd;}
+  .card,.analytics-card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+  .tx-table-wrap{overflow:visible;}
+  .tx-table{min-width:auto;}
+  main,.analytics-grid{max-width:none;padding:16px;}
+}
+
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-muted);}
+
+@media(max-width:400px){
+  .big-metric .bm-value{font-size:1.6rem;}
+  .analytics-table{min-width:520px;font-size:0.72rem;}
+  .analytics-table th,.analytics-table td{padding:6px 4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<div id="storageWarning" style="display:none; background:var(--loss-soft); color:var(--loss); padding:10px 16px; font-size:0.76rem; text-align:center; font-weight:600; line-height:1.4;">⚠ This viewer is blocking saved data. Open this file directly in Chrome (not an in-app preview) so entries aren't lost on refresh.</div>
+
+<!-- ==================== MAIN PAGE ==================== -->
+<div id="mainPage" class="page active">
+<header>
+  <h1>Fund Ledger</h1>
+  <p>Track, analyze & grow your mutual fund portfolio</p>
+</header>
+
+<div class="hero-card" id="heroCard">
+  <div class="hero-main">
+    <div class="hero-label">Total Portfolio Value</div>
+    <div class="hero-value tnum" id="heroValue">&mdash;</div>
+    <div class="hero-delta" id="heroDelta">&mdash;</div>
+  </div>
+  <div class="hero-row">
+    <div class="hero-chip"><div class="label">Invested</div><div class="value tnum" id="heroInvested">&mdash;</div></div>
+    <div class="hero-chip"><div class="label">Current</div><div class="value tnum" id="heroCurrent">&mdash;</div></div>
+    <div class="hero-chip"><div class="label">Realized</div><div class="value tnum" id="heroRealized">&mdash;</div></div>
+    <div class="hero-chip"><div class="label">Unrealized</div><div class="value tnum" id="heroUnrealized">&mdash;</div></div>
+    <div class="hero-chip accent"><div class="label">XIRR</div><div class="value tnum" id="heroXirr">&mdash;</div></div>
+  </div>
+  <div id="allocWrap" style="display:none;">
+    <div class="alloc-heading">Allocation by fund</div>
+    <div class="alloc-track" id="allocTrack"></div>
+    <div class="donut-legend" id="allocLegend"></div>
+  </div>
+</div>
+
+<main>
+  <div class="section-header">
+    <h2 class="section-title">Holdings</h2>
+    <span class="section-count" id="holdingsCount">0 funds</span>
+  </div>
+
+  <div class="toggle-closed" id="closedToggleWrap" style="display:none;">
+    <button id="showOpenBtn" class="active">Open</button>
+    <button id="showClosedBtn">Closed</button>
+    <button id="showAllBtn">All</button>
+  </div>
+
+  <div class="card" id="holdingsCard">
+    <div class="empty-state" id="holdingsEmpty">
+      <h3>No holdings yet</h3>
+      <p>Tap the + button to log your first transaction</p>
+    </div>
+    <div id="holdingsList"></div>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">Transactions</h2>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="txDateToggle" class="date-toggle-btn">Newest first</button>
+      <span class="section-count" id="txCount">0 entries</span>
+    </div>
+  </div>
+  <div class="card" id="txCard" style="padding:0;">
+    <div class="empty-state" id="txEmpty">
+      <h3>No transactions yet</h3>
+      <p>Your transaction history will appear here</p>
+    </div>
+    <div class="tx-table-wrap" id="txTableWrap" style="display:none;">
+      <table class="tx-table" id="txTable">
+        <thead>
+          <tr>
+            <th data-sort="fund">Fund</th>
+            <th data-sort="type">Type</th>
+            <th data-sort="units">Units</th>
+            <th data-sort="nav">NAV</th>
+            <th data-sort="net">Net</th>
+            <th data-sort="pl">P/L</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button id="exportCsvBtn">Export CSV</button>
+    <button id="exportPdfBtn">Export PDF</button>
+  </div>
+</main>
+
+<button class="fab" id="addBtn" title="Log transaction">+</button>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>Log a transaction</h2>
+    <div class="field">
+      <label>Fund name</label>
+      <input list="fundList" id="fundNameInput" placeholder="e.g. HDFC Flexi Cap" autocomplete="off">
+      <datalist id="fundList"></datalist>
+    </div>
+    <div class="field">
+      <label>Type</label>
+      <div class="type-toggle">
+        <button type="button" id="buyToggle" class="active-buy">Buy</button>
+        <button type="button" id="sellToggle">Sell</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="date" id="dateInput">
+    </div>
+    <div class="field">
+      <label>Units</label>
+      <input type="number" id="unitsInput" step="any" min="0" placeholder="0.000" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label>NAV (price per unit)</label>
+      <input type="number" id="navInput" step="any" min="0" placeholder="0.00" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label>Fee (EGP)</label>
+      <div class="fee-row">
+        <input type="number" id="feeInput" step="any" min="0" placeholder="0.00" inputmode="decimal">
+        <button type="button" class="auto-btn active" id="autoFeeBtn">Auto: 2 + 0.1%</button>
+      </div>
+    </div>
+    <div class="computed-amount">
+      Gross amount: <span class="tnum" id="grossAmount">0.00</span><br>
+      <span id="netLabel">Total paid (incl. fee)</span>: <span class="tnum" id="netAmount">0.00</span>
+    </div>
+    <div class="err-msg" id="errMsg"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn">Save Transaction</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== ANALYTICS OVERVIEW ==================== -->
+<div id="analyticsOverviewPage" class="page">
+  <div class="analytics-header">
+    <button class="back-btn" id="backFromOverview">&#8592; Back</button>
+    <h1>Overview</h1>
+    <div style="width:60px;"></div>
+  </div>
+  <div class="analytics-grid" id="overviewContent"></div>
+</div>
+
+<!-- ==================== ANALYTICS HOLDINGS ==================== -->
+<div id="analyticsHoldingsPage" class="page">
+  <div class="analytics-header">
+    <button class="back-btn" id="backFromHoldings">&#8592; Back</button>
+    <h1>Per Holding</h1>
+    <div style="width:60px;"></div>
+  </div>
+  <div class="analytics-grid" id="holdingsAnalyticsContent"></div>
+</div>
+
+<!-- ==================== ANALYTICS TRANSACTIONS ==================== -->
+<div id="analyticsTransactionsPage" class="page">
+  <div class="analytics-header">
+    <button class="back-btn" id="backFromTransactions">&#8592; Back</button>
+    <h1>Per Transaction</h1>
+    <div style="width:60px;"></div>
+  </div>
+  <div class="analytics-grid" id="transactionsAnalyticsContent"></div>
+</div>
+
+<!-- ==================== BOTTOM NAV ==================== -->
+<nav class="bottom-nav">
+  <button class="bottom-nav-item active" data-page="mainPage">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    Portfolio
+  </button>
+  <button class="bottom-nav-item" data-page="analyticsOverviewPage">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+    Overview
+  </button>
+  <button class="bottom-nav-item" data-page="analyticsHoldingsPage">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+    Holdings
+  </button>
+  <button class="bottom-nav-item" data-page="analyticsTransactionsPage">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+    Transactions
+  </button>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var STORAGE_KEY = "fundLedgerData_v4";
+  var OLD_STORAGE_KEYS = ["fundLedgerData_v3","fundLedgerData_v2","fundLedgerData_v1"];
+  var state = { transactions: [], currentNav: {} };
+  var currentPage = "mainPage";
+  var holdingsFilter = "open";
+  var txSort = { col: "date", dir: "desc" };
+  var overviewSort = { col: "combined", dir: "desc" };
+  var txAnalyticsSort = { col: "date", dir: "desc" };
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw){
+        for(var i=0;i<OLD_STORAGE_KEYS.length;i++){
+          var oldRaw = localStorage.getItem(OLD_STORAGE_KEYS[i]);
+          if(oldRaw){ raw = oldRaw; break; }
+        }
+      }
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.transactions)){
+          state = parsed;
+          if(!state.currentNav) state.currentNav = {};
+          state.transactions.forEach(function(t){ if(t.fee === undefined) t.fee = 0; });
+        }
+      }
+    }catch(e){ console.error("Load failed", e); }
+  }
+
+  function save(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
+    }catch(e){
+      console.error("Save failed", e);
+      try{ showToast("⚠ Save failed — see banner above"); }catch(e2){}
+      var w = document.getElementById("storageWarning");
+      if(w) w.style.display = "block";
+      return false;
+    }
+  }
+
+  function storageIsAvailable(){
+    try{
+      var k = "__fl_test__";
+      localStorage.setItem(k, "1");
+      var ok = localStorage.getItem(k) === "1";
+      localStorage.removeItem(k);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function showToast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2000);
+  }
+
+  function fmt(n){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    var sign = n < 0 ? "-" : "";
+    var abs = Math.abs(n);
+    return sign + abs.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function fmtUnits(n){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    return n.toLocaleString(undefined, {minimumFractionDigits:3, maximumFractionDigits:3});
+  }
+  function fmtPct(n){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    var sign = n >= 0 ? "+" : "";
+    return sign + n.toFixed(2) + "%";
+  }
+  function fmtCompact(n){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    var abs = Math.abs(n);
+    if(abs >= 1e6) return (n<0?"-":"") + (abs/1e6).toFixed(2) + "M";
+    if(abs >= 1e3) return (n<0?"-":"") + (abs/1e3).toFixed(1) + "K";
+    return fmt(n);
+  }
+  function autoFee(amount){
+    if(!amount || amount <= 0) return 0;
+    return Math.round((2 + amount * 0.001) * 100) / 100;
+  }
+
+  function uid(){ return "t" + Date.now() + Math.floor(Math.random()*10000); }
+
+  function fundNames(){
+    var set = {};
+    state.transactions.forEach(function(t){ set[t.fund] = true; });
+    return Object.keys(set).sort();
+  }
+
+  function computeFundStats(){
+    var byFund = {};
+    fundNames().forEach(function(f){ byFund[f] = { units:0, costPool:0, realized:0, totalFees:0, buys:[], sells:[] }; });
+    var sorted = state.transactions.slice().sort(function(a,b){
+      if(a.date === b.date) return a.createdAt - b.createdAt;
+      return a.date < b.date ? -1 : 1;
+    });
+    sorted.forEach(function(t){
+      var f = byFund[t.fund];
+      if(!f) return;
+      var fee = t.fee || 0;
+      f.totalFees += fee;
+      if(t.type === "buy"){
+        f.units += t.units;
+        f.costPool += t.units * t.nav + fee;
+        f.buys.push(t);
+      } else {
+        var avgCost = f.units > 0 ? (f.costPool / f.units) : 0;
+        var sellUnits = Math.min(t.units, f.units);
+        var netProceeds = t.units * t.nav - fee;
+        var realizedThis = netProceeds - avgCost * sellUnits;
+        f.realized += realizedThis;
+        f.costPool -= avgCost * sellUnits;
+        f.units -= sellUnits;
+        if(f.units < 0.0000001) f.units = 0;
+        if(f.units === 0) f.costPool = 0;
+        f.sells.push({transaction:t, avgCost:avgCost, realized:realizedThis});
+      }
+    });
+    return byFund;
+  }
+
+  function calculateXIRR(cashFlows, guess){
+    if(!cashFlows || cashFlows.length < 2) return null;
+    guess = guess || 0.1;
+    var maxIterations = 100;
+    var precision = 1e-7;
+    function npv(rate){
+      var sum = 0;
+      for(var i=0;i<cashFlows.length;i++){
+        var days = (cashFlows[i].date - cashFlows[0].date) / (1000*60*60*24);
+        sum += cashFlows[i].amount / Math.pow(1+rate, days/365);
+      }
+      return sum;
+    }
+    function npvDerivative(rate){
+      var sum = 0;
+      for(var i=0;i<cashFlows.length;i++){
+        var days = (cashFlows[i].date - cashFlows[0].date) / (1000*60*60*24);
+        sum -= (cashFlows[i].amount * days/365) / Math.pow(1+rate, days/365+1);
+      }
+      return sum;
+    }
+    var rate = guess;
+    for(var iter=0;iter<maxIterations;iter++){
+      var npvVal = npv(rate);
+      var deriv = npvDerivative(rate);
+      if(Math.abs(deriv) < 1e-10) break;
+      var newRate = rate - npvVal/deriv;
+      if(Math.abs(newRate - rate) < precision) return newRate;
+      rate = newRate;
+    }
+    return null;
+  }
+
+  function getFundCashFlows(fundName, stats){
+    var flows = [];
+    var fundTx = state.transactions.filter(function(t){ return t.fund === fundName; });
+    fundTx.sort(function(a,b){ return new Date(a.date) - new Date(b.date); });
+    fundTx.forEach(function(t){
+      var fee = t.fee || 0;
+      if(t.type === "buy"){
+        flows.push({date:new Date(t.date), amount:-(t.units*t.nav+fee)});
+      } else {
+        flows.push({date:new Date(t.date), amount:t.units*t.nav-fee});
+      }
+    });
+    var s = stats[fundName];
+    if(s && s.units > 0){
+      var curNav = state.currentNav[fundName];
+      if(curNav !== undefined && curNav !== null && curNav > 0){
+        flows.push({date:new Date(), amount:s.units*curNav});
+      }
+    }
+    return flows;
+  }
+
+  function getPortfolioCashFlows(stats){
+    var flows = [];
+    var allTx = state.transactions.slice().sort(function(a,b){ return new Date(a.date) - new Date(b.date); });
+    allTx.forEach(function(t){
+      var fee = t.fee || 0;
+      if(t.type === "buy"){
+        flows.push({date:new Date(t.date), amount:-(t.units*t.nav+fee)});
+      } else {
+        flows.push({date:new Date(t.date), amount:t.units*t.nav-fee});
+      }
+    });
+    var totalCurrent = 0;
+    fundNames().forEach(function(name){
+      var s = stats[name];
+      if(s && s.units > 0){
+        var curNav = state.currentNav[name];
+        if(curNav !== undefined && curNav !== null && curNav > 0){
+          totalCurrent += s.units * curNav;
+        }
+      }
+    });
+    if(totalCurrent > 0) flows.push({date:new Date(), amount:totalCurrent});
+    return flows;
+  }
+
+  function getTransactionPL(t, stats){
+    var s = stats[t.fund];
+    if(!s) return null;
+    var curNav = state.currentNav[t.fund];
+    var fee = t.fee || 0;
+    var gross = t.units * t.nav;
+    if(t.type === "buy"){
+      if(curNav === undefined || curNav === null || curNav <= 0) return null;
+      var currentValue = t.units * curNav;
+      var pl = currentValue - (gross + fee);
+      var plPct = (gross + fee) > 0 ? (pl / (gross + fee)) * 100 : 0;
+      return {amount:pl, pct:plPct, currentValue:currentValue};
+    } else {
+      var sellRecord = s.sells.find(function(sell){ return sell.transaction.id === t.id; });
+      if(sellRecord){
+        var costBasis = sellRecord.avgCost * t.units;
+        var pl = gross - fee - costBasis;
+        var plPct = costBasis > 0 ? (pl / costBasis) * 100 : 0;
+        return {amount:pl, pct:plPct, currentValue:null};
+      }
+      return null;
+    }
+  }
+
+  function escapeHtml(s){
+    var d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  // ===== PAGE ROUTING =====
+  function showPage(pageId){
+    document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+    document.getElementById(pageId).classList.add("active");
+    document.querySelectorAll(".bottom-nav-item").forEach(function(b){ b.classList.remove("active"); });
+    document.querySelector('.bottom-nav-item[data-page="' + pageId + '"]').classList.add("active");
+    currentPage = pageId;
+    window.scrollTo(0,0);
+    if(pageId === "analyticsOverviewPage") renderOverviewPage();
+    if(pageId === "analyticsHoldingsPage") renderHoldingsPage();
+    if(pageId === "analyticsTransactionsPage") renderTransactionsPage();
+  }
+
+  document.querySelectorAll(".bottom-nav-item").forEach(function(btn){
+    btn.addEventListener("click", function(){ showPage(this.getAttribute("data-page")); });
+  });
+  document.getElementById("backFromOverview").addEventListener("click", function(){ showPage("mainPage"); });
+  document.getElementById("backFromHoldings").addEventListener("click", function(){ showPage("mainPage"); });
+  document.getElementById("backFromTransactions").addEventListener("click", function(){ showPage("mainPage"); });
+
+  // ===== HOLDINGS FILTER =====
+  document.getElementById("showOpenBtn").addEventListener("click", function(){ setHoldingsFilter("open"); });
+  document.getElementById("showClosedBtn").addEventListener("click", function(){ setHoldingsFilter("closed"); });
+  document.getElementById("showAllBtn").addEventListener("click", function(){ setHoldingsFilter("all"); });
+
+  function setHoldingsFilter(filter){
+    holdingsFilter = filter;
+    ["showOpenBtn","showClosedBtn","showAllBtn"].forEach(function(id){
+      document.getElementById(id).classList.remove("active");
+    });
+    document.getElementById(filter === "open" ? "showOpenBtn" : filter === "closed" ? "showClosedBtn" : "showAllBtn").classList.add("active");
+    renderHoldings();
+  }
+
+  // ===== SORTING =====
+  function updateSortIndicators(tableId, sortState){
+    var table = document.getElementById(tableId);
+    if(!table) return;
+    table.querySelectorAll("th[data-sort]").forEach(function(th){
+      th.classList.remove("sort-asc", "sort-desc");
+      if(th.getAttribute("data-sort") === sortState.col){
+        th.classList.add(sortState.dir === "asc" ? "sort-asc" : "sort-desc");
+      }
+    });
+  }
+
+  // ===== MAIN RENDER =====
+  function render(){
+    renderHoldings();
+    renderHero();
+    renderTxTable();
+    renderFundDatalist();
+  }
+
+  function renderHero(){
+    var stats = computeFundStats();
+    var names = Object.keys(stats).sort();
+    var totalInvested = 0, totalCurrent = 0, totalRealized = 0, totalUnrealized = 0;
+    var haveCurrentForAll = true;
+    var holdingCount = 0;
+
+    names.forEach(function(name){
+      var s = stats[name];
+      totalRealized += s.realized;
+      if(s.units > 0){
+        holdingCount++;
+        totalInvested += s.costPool;
+        var curNav = state.currentNav[name];
+        if(curNav !== undefined && curNav !== null && curNav > 0){
+          var curVal = s.units * curNav;
+          totalCurrent += curVal;
+          totalUnrealized += (curVal - s.costPool);
+        } else {
+          haveCurrentForAll = false;
+        }
+      }
+    });
+
+    var heroValue = document.getElementById("heroValue");
+    var heroDelta = document.getElementById("heroDelta");
+    var heroInvested = document.getElementById("heroInvested");
+    var heroCurrent = document.getElementById("heroCurrent");
+    var heroRealized = document.getElementById("heroRealized");
+    var heroUnrealized = document.getElementById("heroUnrealized");
+    var heroXirr = document.getElementById("heroXirr");
+
+    var allocWrap = document.getElementById("allocWrap");
+    var allocTrack = document.getElementById("allocTrack");
+    var allocLegend = document.getElementById("allocLegend");
+    var allocColors = ['#237A52','#B5452E','#B08D57','#2A4A5E','#6B736E','#9CA39B','#D4A574','#5B8A72'];
+    if(holdingCount > 0 && haveCurrentForAll && totalCurrent > 0){
+      var allocRows = names.map(function(name){
+        var s = stats[name];
+        if(s.units <= 0) return null;
+        var curNav = state.currentNav[name];
+        return { name: name, value: s.units * curNav };
+      }).filter(Boolean).sort(function(a,b){ return b.value - a.value; });
+
+      allocTrack.innerHTML = "";
+      allocLegend.innerHTML = "";
+      allocRows.forEach(function(row, i){
+        var pct = (row.value / totalCurrent) * 100;
+        var color = allocColors[i % allocColors.length];
+        var seg = document.createElement("div");
+        seg.className = "alloc-seg";
+        seg.style.width = pct + "%";
+        seg.style.background = color;
+        seg.title = row.name + ": " + pct.toFixed(1) + "%";
+        allocTrack.appendChild(seg);
+
+        var item = document.createElement("div");
+        item.className = "donut-legend-item";
+        item.innerHTML = '<span class="donut-dot" style="background:'+color+'"></span>' + escapeHtml(row.name) + ' &middot; ' + pct.toFixed(1) + '%';
+        allocLegend.appendChild(item);
+      });
+      allocWrap.style.display = "block";
+    } else {
+      allocWrap.style.display = "none";
+    }
+
+    if(holdingCount > 0 && haveCurrentForAll){
+      var totalPL = totalCurrent - totalInvested + totalRealized;
+      var totalPLPct = totalInvested > 0 ? (totalPL / totalInvested) * 100 : 0;
+      heroValue.textContent = fmt(totalCurrent);
+      heroDelta.textContent = (totalPL>=0?"▲":"▼") + " " + fmt(Math.abs(totalPL)) + " (" + fmtPct(totalPLPct) + ")";
+      heroDelta.className = "hero-delta " + (totalPL>=0?"pos":"neg");
+      heroInvested.textContent = fmt(totalInvested);
+      heroCurrent.textContent = fmt(totalCurrent);
+      heroRealized.textContent = (totalRealized>=0?"+":"") + fmt(totalRealized);
+      heroRealized.className = "value tnum " + (totalRealized>=0?"pos":"neg");
+      heroUnrealized.textContent = (totalUnrealized>=0?"+":"") + fmt(totalUnrealized);
+      heroUnrealized.className = "value tnum " + (totalUnrealized>=0?"pos":"neg");
+      var heroXirrVal = calculateXIRR(getPortfolioCashFlows(stats));
+      heroXirr.textContent = heroXirrVal !== null ? fmtPct(heroXirrVal * 100) : "N/A";
+      heroXirr.className = "value tnum " + (heroXirrVal !== null ? (heroXirrVal>=0?"pos":"neg") : "");
+    } else if(holdingCount > 0) {
+      heroValue.textContent = fmt(totalInvested);
+      heroDelta.textContent = "Enter NAVs to see returns";
+      heroDelta.className = "hero-delta neutral";
+      heroInvested.textContent = fmt(totalInvested);
+      heroCurrent.textContent = "add NAV";
+      heroRealized.textContent = (totalRealized>=0?"+":"") + fmt(totalRealized);
+      heroRealized.className = "value tnum " + (totalRealized>=0?"pos":"neg");
+      heroUnrealized.textContent = "—";
+      heroUnrealized.className = "value tnum";
+      var heroXirrVal2 = calculateXIRR(getPortfolioCashFlows(stats));
+      heroXirr.textContent = heroXirrVal2 !== null ? fmtPct(heroXirrVal2 * 100) : "N/A";
+      heroXirr.className = "value tnum " + (heroXirrVal2 !== null ? (heroXirrVal2>=0?"pos":"neg") : "");
+    } else {
+      heroValue.textContent = "—";
+      heroDelta.textContent = "Start tracking your funds";
+      heroDelta.className = "hero-delta neutral";
+      heroInvested.textContent = "—";
+      heroCurrent.textContent = "—";
+      heroRealized.textContent = "—";
+      heroRealized.className = "value tnum";
+      heroUnrealized.textContent = "—";
+      heroUnrealized.className = "value tnum";
+      heroXirr.textContent = "—";
+      heroXirr.className = "value tnum";
+    }
+  }
+
+  var expandedHoldings = {};
+
+  function renderHoldings(){
+    var stats = computeFundStats();
+    var names = Object.keys(stats).sort();
+    var holdingsList = document.getElementById("holdingsList");
+    var holdingsEmpty = document.getElementById("holdingsEmpty");
+    var closedToggleWrap = document.getElementById("closedToggleWrap");
+    holdingsList.innerHTML = "";
+
+    var hasClosed = false;
+    names.forEach(function(name){ if(stats[name].units <= 0) hasClosed = true; });
+    closedToggleWrap.style.display = (names.length > 0 && hasClosed) ? "flex" : "none";
+
+    var visibleCount = 0;
+    names.forEach(function(name){
+      var s = stats[name];
+      var isClosed = s.units <= 0;
+
+      if(holdingsFilter === "open" && isClosed) return;
+      if(holdingsFilter === "closed" && !isClosed) return;
+      visibleCount++;
+
+      var avgCost = s.units > 0 ? s.costPool / s.units : 0;
+      var curNav = state.currentNav[name];
+      var curVal = 0, unrealized = 0, combinedPL = s.realized, combinedPLPct = 0;
+      var hasCurrent = false;
+
+      if(!isClosed && curNav !== undefined && curNav !== null && curNav > 0){
+        curVal = curNav * s.units;
+        unrealized = curVal - s.costPool;
+        combinedPL = s.realized + unrealized;
+        combinedPLPct = s.costPool > 0 ? (combinedPL / s.costPool) * 100 : 0;
+        hasCurrent = true;
+      }
+
+      var pctClass = isClosed ? "closed" : (combinedPL > 0.01 ? "pos" : (combinedPL < -0.01 ? "neg" : "neutral"));
+      var isExpanded = !!expandedHoldings[name];
+
+      var row = document.createElement("div");
+      row.className = "hrow" + (isClosed ? " closed" : "") + (isExpanded ? " expanded" : "");
+
+      var subParts = [fmtUnits(s.units) + " units"];
+      if(!isClosed) subParts.push("avg " + fmt(avgCost));
+      else if(s.realized !== 0) subParts.push("realized " + (s.realized>=0?"+":"") + fmt(s.realized));
+
+      var mainHtml = '<div class="hrow-main" data-fund="' + encodeURIComponent(name) + '">' +
+        '<div class="hrow-left"><div class="hrow-name">' + escapeHtml(name) + '</div>' +
+        '<div class="hrow-sub">' + subParts.join(" &middot; ") + '</div></div>' +
+        '<div class="hrow-right"><div class="hrow-pl ' + (combinedPL>=0?'pos':'neg') + '">' + (combinedPL>=0?"+":"") + fmt(combinedPL) + '</div>' +
+        '<span class="hrow-pct ' + pctClass + '">' + (isClosed ? "CLOSED" : fmtPct(combinedPLPct)) + '</span></div>' +
+        '<span class="hrow-chevron">&#8250;</span></div>';
+
+      var detailsHtml = '';
+      if(!isClosed){
+        detailsHtml = '<div class="holding-details">' +
+          '<div class="hd-item"><div class="hd-label">Invested</div><div class="hd-value tnum">' + fmt(s.costPool) + '</div></div>' +
+          '<div class="hd-item"><div class="hd-label">Current Value</div><div class="hd-value tnum" style="color:' + (hasCurrent?(curVal>=s.costPool?'var(--gain)':'var(--loss)'):'var(--ink-muted)') + '">' + (hasCurrent ? fmt(curVal) : "—") + '</div></div>' +
+          '<div class="hd-item"><div class="hd-label">Unrealized</div><div class="hd-value tnum ' + (unrealized>=0?'pos':'neg') + '">' + (hasCurrent ? (unrealized>=0?"+":"") + fmt(unrealized) : "—") + '</div></div>' +
+          '</div>';
+      } else {
+        detailsHtml = '<div class="holding-details">' +
+          '<div class="hd-item"><div class="hd-label">Total Invested</div><div class="hd-value tnum">' + fmt(s.costPool + s.realized) + '</div></div>' +
+          '<div class="hd-item"><div class="hd-label">Realized</div><div class="hd-value tnum ' + (s.realized>=0?'pos':'neg') + '">' + (s.realized>=0?"+":"") + fmt(s.realized) + '</div></div>' +
+          '</div>';
+      }
+
+      var navHtml = isClosed ? '' : '<div class="nav-input-wrap"><label>Update NAV</label><input class="nav-input tnum" type="number" step="any" min="0" data-fund="' + encodeURIComponent(name) + '" value="' + (curNav!==undefined && curNav!==null ? curNav : '') + '" placeholder="0.00"></div>';
+
+      var expandHtml = '<div class="hrow-expand" style="display:' + (isExpanded ? 'block' : 'none') + '">' + detailsHtml + navHtml + '</div>';
+
+      row.innerHTML = mainHtml + expandHtml;
+      holdingsList.appendChild(row);
+    });
+
+    holdingsEmpty.style.display = visibleCount > 0 ? "none" : "block";
+    document.getElementById("holdingsCount").textContent = visibleCount + (visibleCount === 1 ? " fund" : " funds");
+
+    document.querySelectorAll(".hrow-main").forEach(function(el){
+      el.addEventListener("click", function(){
+        var fund = decodeURIComponent(this.getAttribute("data-fund"));
+        expandedHoldings[fund] = !expandedHoldings[fund];
+        renderHoldings();
+      });
+    });
+
+    document.querySelectorAll(".nav-input").forEach(function(inp){
+      inp.addEventListener("click", function(e){ e.stopPropagation(); });
+      inp.addEventListener("change", function(){
+        var fund = decodeURIComponent(this.getAttribute("data-fund"));
+        var val = parseFloat(this.value);
+        if(!isNaN(val) && val >= 0){
+          state.currentNav[fund] = val;
+        } else {
+          delete state.currentNav[fund];
+        }
+        expandedHoldings[fund] = true;
+        save();
+        render();
+      });
+    });
+  }
+
+  function renderFundDatalist(){
+    var dl = document.getElementById("fundList");
+    dl.innerHTML = "";
+    fundNames().forEach(function(n){
+      var opt = document.createElement("option");
+      opt.value = n;
+      dl.appendChild(opt);
+    });
+  }
+
+  function renderTxTable(){
+    var body = document.getElementById("txBody");
+    var tableWrap = document.getElementById("txTableWrap");
+    var empty = document.getElementById("txEmpty");
+    body.innerHTML = "";
+
+    var stats = computeFundStats();
+    var sorted = state.transactions.slice();
+
+    sorted.sort(function(a,b){
+      var dir = txSort.dir === "asc" ? 1 : -1;
+      var col = txSort.col;
+      if(col === "date"){
+        if(a.date === b.date) return dir * (b.createdAt - a.createdAt);
+        return dir * (a.date < b.date ? -1 : 1);
+      }
+      if(col === "fund") return dir * a.fund.localeCompare(b.fund);
+      if(col === "type") return dir * a.type.localeCompare(b.type);
+      if(col === "units") return dir * (a.units - b.units);
+      if(col === "nav") return dir * (a.nav - b.nav);
+      if(col === "net"){
+        var netA = a.type === "buy" ? a.units*a.nav+(a.fee||0) : a.units*a.nav-(a.fee||0);
+        var netB = b.type === "buy" ? b.units*b.nav+(b.fee||0) : b.units*b.nav-(b.fee||0);
+        return dir * (netA - netB);
+      }
+      if(col === "pl"){
+        var pla = getTransactionPL(a, stats);
+        var plb = getTransactionPL(b, stats);
+        var av = pla ? pla.amount : -Infinity;
+        var bv = plb ? plb.amount : -Infinity;
+        return dir * (av - bv);
+      }
+      return 0;
+    });
+
+    document.getElementById("txCount").textContent = sorted.length + (sorted.length === 1 ? " entry" : " entries");
+
+    if(sorted.length === 0){
+      tableWrap.style.display = "none";
+      empty.style.display = "block";
+      return;
+    }
+    tableWrap.style.display = "block";
+    empty.style.display = "none";
+
+    sorted.forEach(function(t){
+      var fee = t.fee || 0;
+      var gross = t.units * t.nav;
+      var net = t.type === "buy" ? gross + fee : gross - fee;
+      var pl = getTransactionPL(t, stats);
+
+      var tr = document.createElement("tr");
+      var plHtml = "—";
+      if(pl){
+        plHtml = '<div class="tx-pl-amount ' + (pl.amount>=0?'pos':'neg') + '">' + (pl.amount>=0?"+":"") + fmt(pl.amount) + '</div>' +
+          '<div class="tx-pl-pct">' + fmtPct(pl.pct) + '</div>';
+      }
+
+      tr.innerHTML =
+        '<td><div class="tx-fund">' + escapeHtml(t.fund) + '</div><div class="tx-date">' + t.date + '</div></td>' +
+        '<td><span class="type-badge type-' + t.type + '">' + (t.type === "buy" ? "Buy" : "Sell") + '</span></td>' +
+        '<td class="tnum">' + fmtUnits(t.units) + '</td>' +
+        '<td class="tnum">' + fmt(t.nav) + '</td>' +
+        '<td class="tnum">' + fmt(net) + (fee>0?'<div style="font-size:0.68rem;color:var(--ink-muted)">fee ' + fmt(fee) + '</div>':'') + '</td>' +
+        '<td class="tx-pl-cell">' + plHtml + '</td>' +
+        '<td><button class="del-btn" data-id="' + t.id + '" title="Delete">✕</button></td>';
+      body.appendChild(tr);
+    });
+
+    updateSortIndicators("txTable", txSort);
+    var txDateToggleBtn = document.getElementById("txDateToggle");
+    if(txDateToggleBtn){
+      txDateToggleBtn.textContent = (txSort.col === "date" && txSort.dir === "asc") ? "Oldest first" : "Newest first";
+    }
+
+    document.querySelectorAll(".del-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = this.getAttribute("data-id");
+        if(confirm("Delete this transaction?")){
+          state.transactions = state.transactions.filter(function(t){ return t.id !== id; });
+          save();
+          render();
+          showToast("Transaction deleted");
+        }
+      });
+    });
+  }
+
+  // Setup transaction table sorting
+  document.querySelectorAll("#txTable th[data-sort]").forEach(function(th){
+    th.addEventListener("click", function(){
+      var col = this.getAttribute("data-sort");
+      if(txSort.col === col){
+        txSort.dir = txSort.dir === "asc" ? "desc" : "asc";
+      } else {
+        txSort.col = col;
+        txSort.dir = "asc";
+      }
+      renderTxTable();
+    });
+  });
+
+  document.getElementById("txDateToggle").addEventListener("click", function(){
+    if(txSort.col === "date" && txSort.dir === "desc"){
+      txSort.dir = "asc";
+    } else {
+      txSort.col = "date";
+      txSort.dir = "desc";
+    }
+    renderTxTable();
+  });
+
+  // ===== EXPORT =====
+  document.getElementById("exportCsvBtn").addEventListener("click", function(){
+    var stats = computeFundStats();
+    var lines = ["Date,Fund,Type,Units,NAV,Fee,Net,Realized P/L"];
+    var sorted = state.transactions.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
+    sorted.forEach(function(t){
+      var fee = t.fee || 0;
+      var gross = t.units * t.nav;
+      var net = t.type === "buy" ? gross + fee : gross - fee;
+      var pl = getTransactionPL(t, stats);
+      lines.push([
+        t.date, '"' + t.fund.replace(/"/g, '""') + '"', t.type,
+        t.units, t.nav, fee, net,
+        pl ? pl.amount : ""
+      ].join(","));
+    });
+    var blob = new Blob([lines.join("\n")], {type: "text/csv"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "fund-ledger-" + new Date().toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("CSV exported");
+  });
+
+  document.getElementById("exportPdfBtn").addEventListener("click", function(){
+    window.print();
+  });
+
+  // ===== MODAL =====
+  var overlay = document.getElementById("modalOverlay");
+  var currentType = "buy";
+  var feeAuto = true;
+
+  function openModal(){
+    document.getElementById("fundNameInput").value = "";
+    document.getElementById("unitsInput").value = "";
+    document.getElementById("navInput").value = "";
+    document.getElementById("feeInput").value = "";
+    document.getElementById("dateInput").value = new Date().toISOString().slice(0,10);
+    document.getElementById("errMsg").style.display = "none";
+    setType("buy");
+    setFeeAuto(false);
+    updateComputedAmount();
+    overlay.classList.add("open");
+    setTimeout(function(){ document.getElementById("fundNameInput").focus(); }, 50);
+  }
+  function closeModal(){ overlay.classList.remove("open"); }
+
+  function setType(t){
+    currentType = t;
+    var buyBtn = document.getElementById("buyToggle");
+    var sellBtn = document.getElementById("sellToggle");
+    buyBtn.className = t === "buy" ? "active-buy" : "";
+    sellBtn.className = t === "sell" ? "active-sell" : "";
+    document.getElementById("netLabel").textContent = t === "buy" ? "Total paid (incl. fee)" : "Net received (after fee)";
+    updateComputedAmount();
+  }
+
+  function setFeeAuto(on){
+    feeAuto = on;
+    document.getElementById("autoFeeBtn").className = "auto-btn" + (on ? " active" : "");
+    if(on) updateComputedAmount();
+  }
+
+  function updateComputedAmount(){
+    var u = parseFloat(document.getElementById("unitsInput").value) || 0;
+    var n = parseFloat(document.getElementById("navInput").value) || 0;
+    var gross = u * n;
+    document.getElementById("grossAmount").textContent = fmt(gross);
+    if(feeAuto){
+      var fee = autoFee(gross);
+      document.getElementById("feeInput").value = fee ? fee : "";
+    }
+    var fee2 = parseFloat(document.getElementById("feeInput").value) || 0;
+    var net = currentType === "buy" ? gross + fee2 : gross - fee2;
+    document.getElementById("netAmount").textContent = fmt(net);
+  }
+
+  document.getElementById("addBtn").addEventListener("click", openModal);
+  document.getElementById("cancelBtn").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) closeModal(); });
+  document.getElementById("buyToggle").addEventListener("click", function(){ setType("buy"); });
+  document.getElementById("sellToggle").addEventListener("click", function(){ setType("sell"); });
+  document.getElementById("unitsInput").addEventListener("input", updateComputedAmount);
+  document.getElementById("navInput").addEventListener("input", updateComputedAmount);
+  document.getElementById("feeInput").addEventListener("input", function(){
+    feeAuto = false;
+    document.getElementById("autoFeeBtn").className = "auto-btn";
+    var u = parseFloat(document.getElementById("unitsInput").value) || 0;
+    var n = parseFloat(document.getElementById("navInput").value) || 0;
+    var gross = u*n;
+    var fee2 = parseFloat(document.getElementById("feeInput").value) || 0;
+    var net = currentType === "buy" ? gross + fee2 : gross - fee2;
+    document.getElementById("netAmount").textContent = fmt(net);
+  });
+  document.getElementById("autoFeeBtn").addEventListener("click", function(){ setFeeAuto(true); });
+
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    var fund = document.getElementById("fundNameInput").value.trim();
+    var date = document.getElementById("dateInput").value;
+    var units = parseFloat(document.getElementById("unitsInput").value);
+    var nav = parseFloat(document.getElementById("navInput").value);
+    var fee = parseFloat(document.getElementById("feeInput").value) || 0;
+    var errEl = document.getElementById("errMsg");
+
+    if(!fund){ errEl.textContent = "Enter a fund name."; errEl.style.display = "block"; return; }
+    if(!date){ errEl.textContent = "Pick a date."; errEl.style.display = "block"; return; }
+    if(!units || units <= 0){ errEl.textContent = "Enter units greater than 0."; errEl.style.display = "block"; return; }
+    if(!nav || nav <= 0){ errEl.textContent = "Enter a NAV greater than 0."; errEl.style.display = "block"; return; }
+    if(fee < 0){ errEl.textContent = "Fee cannot be negative."; errEl.style.display = "block"; return; }
+
+    if(currentType === "sell"){
+      var stats = computeFundStats();
+      var held = stats[fund] ? stats[fund].units : 0;
+      if(units > held + 0.0000001){
+        errEl.textContent = "You only hold " + fmtUnits(held) + " units of this fund.";
+        errEl.style.display = "block";
+        return;
+      }
+    }
+
+    state.transactions.push({
+      id: uid(), fund: fund, type: currentType, date: date,
+      units: units, nav: nav, fee: fee, createdAt: Date.now()
+    });
+    save();
+    closeModal();
+    render();
+    showToast("Transaction saved");
+  });
+
+  // ===== ANALYTICS: OVERVIEW =====
+  function renderOverviewPage(){
+    var stats = computeFundStats();
+    var names = Object.keys(stats).sort();
+    var totalInvested = 0, totalCurrent = 0, totalRealized = 0, totalUnrealized = 0;
+    var haveCurrentForAll = true;
+
+    names.forEach(function(name){
+      var s = stats[name];
+      totalRealized += s.realized;
+      if(s.units > 0){
+        totalInvested += s.costPool;
+        var curNav = state.currentNav[name];
+        if(curNav !== undefined && curNav !== null && curNav > 0){
+          var curVal = s.units * curNav;
+          totalCurrent += curVal;
+          totalUnrealized += (curVal - s.costPool);
+        } else {
+          haveCurrentForAll = false;
+        }
+      }
+    });
+
+    var totalPL = totalRealized + totalUnrealized;
+    var totalPLPct = totalInvested > 0 ? (totalPL / totalInvested) * 100 : 0;
+    var portfolioFlows = getPortfolioCashFlows(stats);
+    var portfolioXIRR = calculateXIRR(portfolioFlows);
+
+    var container = document.getElementById("overviewContent");
+    container.innerHTML = "";
+
+    // Portfolio Performance Card
+    var card1 = document.createElement("div");
+    card1.className = "analytics-card";
+    var plColor = totalPL >= 0 ? 'var(--gain)' : 'var(--loss)';
+    var plPctColor = totalPLPct >= 0 ? 'var(--gain)' : 'var(--loss)';
+    card1.innerHTML =
+      '<h3>Portfolio Performance</h3>' +
+      '<div class="big-metric">' +
+        '<div class="bm-label">Combined P/L</div>' +
+        '<div class="bm-value tnum" style="color:' + plColor + '">' + (totalPL>=0?"+":"") + fmt(totalPL) + '</div>' +
+        '<div class="bm-sub" style="color:' + plPctColor + '">' + fmtPct(totalPLPct) + ' vs invested</div>' +
+      '</div>' +
+      '<div class="progress-track"><div class="progress-fill ' + (totalPL>=0?'pos':'neg') + '" style="width:' + Math.min(Math.abs(totalPLPct),100) + '%"></div></div>' +
+      '<div class="metric-row"><span class="metric-label">Total Invested</span><span class="metric-value tnum">' + fmt(totalInvested) + '</span></div>' +
+      '<div class="metric-row"><span class="metric-label">Current Value</span><span class="metric-value tnum">' + (haveCurrentForAll ? fmt(totalCurrent) : "add NAVs") + '</span></div>' +
+      '<div class="metric-row"><span class="metric-label">Realized P/L</span><span class="metric-value tnum" style="color:' + (totalRealized>=0?'var(--gain)':'var(--loss)') + '">' + (totalRealized>=0?"+":"") + fmt(totalRealized) + '</span></div>' +
+      '<div class="metric-row"><span class="metric-label">Unrealized P/L</span><span class="metric-value tnum" style="color:' + (totalUnrealized>=0?'var(--gain)':'var(--loss)') + '">' + (totalUnrealized>=0?"+":"") + fmt(totalUnrealized) + '</span></div>';
+    container.appendChild(card1);
+
+    // Returns Card
+    var card2 = document.createElement("div");
+    card2.className = "analytics-card";
+    var xirrHtml = portfolioXIRR !== null ?
+      '<div class="big-metric">' +
+        '<div class="bm-label">Annualized Return (XIRR)</div>' +
+        '<div class="bm-value tnum" style="color:' + (portfolioXIRR>=0?'var(--gain)':'var(--loss)') + '">' + fmtPct(portfolioXIRR * 100) + '</div>' +
+      '</div>' :
+      '<div class="big-metric">' +
+        '<div class="bm-label">Annualized Return (XIRR)</div>' +
+        '<div class="bm-value tnum" style="color:var(--ink-muted); font-size:1.2rem;">N/A</div>' +
+        '<div class="bm-sub">Set all current NAVs to calculate</div>' +
+      '</div>';
+    card2.innerHTML = '<h3>Returns</h3>' + xirrHtml +
+      '<div class="xirr-note">XIRR = annualized internal rate of return based on all cash flows (buys as outflows, sells + current value as inflows).</div>';
+    container.appendChild(card2);
+
+    // Allocation Donut
+    if(names.length > 0 && haveCurrentForAll){
+      var card3 = document.createElement("div");
+      card3.className = "analytics-card";
+      card3.style.gridColumn = "1 / -1";
+
+      var colors = ['#237A52','#B5452E','#B08D57','#2A4A5E','#6B736E','#9CA39B','#D4A574','#5B8A72'];
+      var fundValues = [];
+      var totalVal = 0;
+      names.forEach(function(name){
+        var s = stats[name];
+        if(s.units > 0){
+          var curNav = state.currentNav[name];
+          if(curNav !== undefined && curNav !== null && curNav > 0){
+            var val = s.units * curNav;
+            fundValues.push({name:name, value:val, pct:0});
+            totalVal += val;
+          }
+        }
+      });
+      fundValues.forEach(function(f){ f.pct = totalVal > 0 ? (f.value / totalVal) * 100 : 0; });
+      fundValues.sort(function(a,b){ return b.value - a.value; });
+
+      var svgSize = 160;
+      var cx = svgSize/2, cy = svgSize/2, r = 60, innerR = 40;
+      var svgHtml = '<svg width="' + svgSize + '" height="' + svgSize + '" viewBox="0 0 ' + svgSize + ' ' + svgSize + '">';
+      var startAngle = -90;
+      fundValues.forEach(function(f, i){
+        var angle = (f.pct / 100) * 360;
+        var endAngle = startAngle + angle;
+        var x1 = cx + r * Math.cos(startAngle * Math.PI / 180);
+        var y1 = cy + r * Math.sin(startAngle * Math.PI / 180);
+        var x2 = cx + r * Math.cos(endAngle * Math.PI / 180);
+        var y2 = cy + r * Math.sin(endAngle * Math.PI / 180);
+        var largeArc = angle > 180 ? 1 : 0;
+        var path = 'M ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2;
+        var innerX1 = cx + innerR * Math.cos(startAngle * Math.PI / 180);
+        var innerY1 = cy + innerR * Math.sin(startAngle * Math.PI / 180);
+        var innerX2 = cx + innerR * Math.cos(endAngle * Math.PI / 180);
+        var innerY2 = cy + innerR * Math.sin(endAngle * Math.PI / 180);
+        var fullPath = path + ' L ' + innerX2 + ' ' + innerY2 + ' A ' + innerR + ' ' + innerR + ' 0 ' + largeArc + ' 0 ' + innerX1 + ' ' + innerY1 + ' Z';
+        svgHtml += '<path d="' + fullPath + '" fill="' + colors[i % colors.length] + '" stroke="#fff" stroke-width="2"/>';
+        startAngle = endAngle;
+      });
+      svgHtml += '<text x="' + cx + '" y="' + (cy-4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + fundValues.length + '</text>' +
+        '<text x="' + cx + '" y="' + (cy+10) + '" text-anchor="middle" font-size="8" fill="var(--ink-muted)">FUNDS</text>' +
+        '</svg>';
+
+      var legendHtml = '<div class="donut-legend">';
+      fundValues.forEach(function(f, i){
+        legendHtml += '<div class="donut-legend-item"><div class="donut-dot" style="background:' + colors[i % colors.length] + '"></div>' +
+          escapeHtml(f.name) + ' <strong>' + f.pct.toFixed(1) + '%</strong></div>';
+      });
+      legendHtml += '</div>';
+
+      card3.innerHTML = '<h3>Portfolio Allocation</h3><div class="donut-wrap">' + svgHtml + '</div>' + legendHtml;
+      container.appendChild(card3);
+    }
+
+    // Fund Breakdown Table
+    var card4 = document.createElement("div");
+    card4.className = "analytics-card";
+    card4.style.gridColumn = "1 / -1";
+
+    var tableHtml = '<h3>Fund Breakdown</h3><div class="analytics-table-wrap"><table class="analytics-table" id="overviewTable"><thead><tr>' +
+      '<th data-sort="name">Fund</th><th data-sort="invested">Invested</th><th data-sort="current">Current</th><th data-sort="realized">Realized</th><th data-sort="unrealized">Unrealized</th><th data-sort="combined">Combined</th><th data-sort="combinedPct">Combined %</th><th data-sort="xirr">XIRR</th>' +
+      '</tr></thead><tbody>';
+
+    var tableData = [];
+    names.forEach(function(name){
+      var s = stats[name];
+      var curNav = state.currentNav[name];
+      var invested = s.costPool;
+      var current = "—", unrealized = 0, combined = s.realized, combinedPct = 0, xirrStr = "—";
+      if(s.units > 0 && curNav !== undefined && curNav !== null && curNav > 0){
+        current = s.units * curNav;
+        unrealized = current - invested;
+        combined = s.realized + unrealized;
+        combinedPct = invested > 0 ? (combined / invested) * 100 : 0;
+        var fundFlows = getFundCashFlows(name, stats);
+        var fundXIRR = calculateXIRR(fundFlows);
+        if(fundXIRR !== null) xirrStr = fmtPct(fundXIRR * 100);
+      }
+      tableData.push({
+        name: name, invested: invested, current: current, realized: s.realized,
+        unrealized: unrealized, combined: combined, combinedPct: combinedPct,
+        xirr: xirrStr, units: s.units
+      });
+    });
+
+    // Sort table data
+    tableData.sort(function(a,b){
+      var dir = overviewSort.dir === "asc" ? 1 : -1;
+      var col = overviewSort.col;
+      if(col === "name") return dir * a.name.localeCompare(b.name);
+      if(col === "invested") return dir * (a.invested - b.invested);
+      if(col === "current"){
+        var av = typeof a.current === 'number' ? a.current : -Infinity;
+        var bv = typeof b.current === 'number' ? b.current : -Infinity;
+        return dir * (av - bv);
+      }
+      if(col === "realized") return dir * (a.realized - b.realized);
+      if(col === "unrealized") return dir * (a.unrealized - b.unrealized);
+      if(col === "combined") return dir * (a.combined - b.combined);
+      if(col === "combinedPct") return dir * (a.combinedPct - b.combinedPct);
+      if(col === "xirr") return dir * a.xirr.localeCompare(b.xirr);
+      return 0;
+    });
+
+    tableData.forEach(function(row){
+      var combinedColor = row.combined >= 0 ? 'var(--gain)' : 'var(--loss)';
+      var pctColor = row.combinedPct >= 0 ? 'var(--gain)' : 'var(--loss)';
+      tableHtml += '<tr>' +
+        '<td><strong>' + escapeHtml(row.name) + '</strong><br><span style="font-size:0.7rem;color:var(--ink-muted)">' + fmtUnits(row.units) + ' units</span></td>' +
+        '<td class="tnum">' + fmt(row.invested) + '</td>' +
+        '<td class="tnum">' + (typeof row.current === 'number' ? fmt(row.current) : row.current) + '</td>' +
+        '<td class="tnum" style="color:' + (row.realized>=0?'var(--gain)':'var(--loss)') + '">' + (row.realized>=0?"+":"") + fmt(row.realized) + '</td>' +
+        '<td class="tnum" style="color:' + (row.unrealized>=0?'var(--gain)':'var(--loss)') + '">' + (row.unrealized>=0?"+":"") + fmt(row.unrealized) + '</td>' +
+        '<td class="tnum" style="color:' + combinedColor + '"><strong>' + (row.combined>=0?"+":"") + fmt(row.combined) + '</strong></td>' +
+        '<td class="tnum" style="color:' + pctColor + '"><strong>' + fmtPct(row.combinedPct) + '</strong></td>' +
+        '<td class="tnum">' + row.xirr + '</td>' +
+        '</tr>';
+    });
+    tableHtml += '</tbody></table></div>';
+    card4.innerHTML = tableHtml;
+    container.appendChild(card4);
+
+    // Setup overview table sorting
+    document.querySelectorAll("#overviewTable th[data-sort]").forEach(function(th){
+      th.addEventListener("click", function(){
+        var col = this.getAttribute("data-sort");
+        if(overviewSort.col === col){
+          overviewSort.dir = overviewSort.dir === "asc" ? "desc" : "asc";
+        } else {
+          overviewSort.col = col;
+          overviewSort.dir = "asc";
+        }
+        renderOverviewPage();
+      });
+    });
+    updateSortIndicators("overviewTable", overviewSort);
+  }
+
+  // ===== ANALYTICS: PER HOLDING =====
+  function renderHoldingsPage(){
+    var stats = computeFundStats();
+    var names = Object.keys(stats).sort();
+    var container = document.getElementById("holdingsAnalyticsContent");
+    container.innerHTML = "";
+    var anyHoldings = false;
+
+    names.forEach(function(name){
+      var s = stats[name];
+      if(s.units <= 0) return;
+      anyHoldings = true;
+
+      var avgCost = s.costPool / s.units;
+      var curNav = state.currentNav[name];
+      var curVal = 0, unrealized = 0, combinedPL = s.realized, combinedPLPct = 0;
+      var xirrStr = "N/A";
+
+      if(curNav !== undefined && curNav !== null && curNav > 0){
+        curVal = s.units * curNav;
+        unrealized = curVal - s.costPool;
+        combinedPL = s.realized + unrealized;
+        combinedPLPct = s.costPool > 0 ? (combinedPL / s.costPool) * 100 : 0;
+        var fundFlows = getFundCashFlows(name, stats);
+        var fundXIRR = calculateXIRR(fundFlows);
+        if(fundXIRR !== null) xirrStr = fmtPct(fundXIRR * 100);
+      }
+
+      var card = document.createElement("div");
+      card.className = "analytics-card";
+      var plClass = combinedPL >= 0 ? "pl-pos" : "pl-neg";
+
+      card.innerHTML =
+        '<div class="holding-analytics-row" style="border-bottom:none; padding:0;">' +
+        '<div class="holding-name">' + escapeHtml(name) +
+        ' <span class="pl-badge ' + plClass + '">' + (combinedPL>=0?"+":"") + fmtPct(combinedPLPct) + '</span></div>' +
+        '<div class="holding-metrics">' +
+        '<div class="holding-metric"><div class="hm-label">Units</div><div class="hm-value tnum">' + fmtUnits(s.units) + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Avg Cost</div><div class="hm-value tnum">' + fmt(avgCost) + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Current NAV</div><div class="hm-value tnum">' + (curNav ? fmt(curNav) : "—") + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Invested</div><div class="hm-value tnum">' + fmt(s.costPool) + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Current Value</div><div class="hm-value tnum" style="color:' + (curVal>=s.costPool?'var(--gain)':'var(--loss)') + '">' + (curVal > 0 ? fmt(curVal) : "—") + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Realized</div><div class="hm-value tnum" style="color:' + (s.realized>=0?'var(--gain)':'var(--loss)') + '">' + (s.realized>=0?"+":"") + fmt(s.realized) + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Unrealized</div><div class="hm-value tnum" style="color:' + (unrealized>=0?'var(--gain)':'var(--loss)') + '">' + (unrealized>=0?"+":"") + fmt(unrealized) + '</div></div>' +
+        '<div class="holding-metric"><div class="hm-label">Combined</div><div class="hm-value tnum" style="color:' + (combinedPL>=0?'var(--gain)':'var(--loss)') + '"><strong>' + (combinedPL>=0?"+":"") + fmt(combinedPL) + '</strong></div></div>' +
+        '<div class="holding-metric"><div class="hm-label">XIRR</div><div class="hm-value tnum">' + xirrStr + '</div></div>' +
+        '</div></div>';
+
+      container.appendChild(card);
+    });
+
+    if(!anyHoldings){
+      container.innerHTML = '<div class="analytics-card" style="grid-column:1/-1; text-align:center; padding:40px;"><p style="color:var(--ink-soft)">No open holdings to analyze.</p></div>';
+    }
+  }
+
+  // ===== ANALYTICS: PER TRANSACTION =====
+  function renderTransactionsPage(){
+    var stats = computeFundStats();
+    var sorted = state.transactions.slice();
+
+    sorted.sort(function(a,b){
+      var dir = txAnalyticsSort.dir === "asc" ? 1 : -1;
+      var col = txAnalyticsSort.col;
+      if(col === "date"){
+        if(a.date === b.date) return dir * (b.createdAt - a.createdAt);
+        return dir * (a.date < b.date ? -1 : 1);
+      }
+      if(col === "fund") return dir * a.fund.localeCompare(b.fund);
+      if(col === "type") return dir * a.type.localeCompare(b.type);
+      if(col === "units") return dir * (a.units - b.units);
+      if(col === "nav") return dir * (a.nav - b.nav);
+      if(col === "gross") return dir * (a.units*a.nav - b.units*b.nav);
+      if(col === "fee") return dir * ((a.fee||0) - (b.fee||0));
+      if(col === "net"){
+        var netA = a.type === "buy" ? a.units*a.nav+(a.fee||0) : a.units*a.nav-(a.fee||0);
+        var netB = b.type === "buy" ? b.units*b.nav+(b.fee||0) : b.units*b.nav-(b.fee||0);
+        return dir * (netA - netB);
+      }
+      if(col === "pl"){
+        var pla = getTransactionPL(a, stats);
+        var plb = getTransactionPL(b, stats);
+        var av = pla ? pla.amount : -Infinity;
+        var bv = plb ? plb.amount : -Infinity;
+        return dir * (av - bv);
+      }
+      return 0;
+    });
+
+    var container = document.getElementById("transactionsAnalyticsContent");
+    container.innerHTML = "";
+
+    if(sorted.length === 0){
+      container.innerHTML = '<div class="analytics-card" style="grid-column:1/-1; text-align:center; padding:40px;"><p style="color:var(--ink-soft)">No transactions to analyze.</p></div>';
+      return;
+    }
+
+    var card = document.createElement("div");
+    card.className = "analytics-card";
+    card.style.gridColumn = "1 / -1";
+
+    var tableHtml = '<h3>Transaction-Level P/L</h3><div class="analytics-table-wrap"><table class="analytics-table" id="txAnalyticsTable"><thead><tr>' +
+      '<th data-sort="fund">Fund</th><th data-sort="date">Date</th><th data-sort="type">Type</th><th data-sort="units">Units</th><th data-sort="nav">NAV</th><th data-sort="gross">Gross</th><th data-sort="fee">Fee</th><th data-sort="net">Net</th><th data-sort="pl">P/L</th><th data-sort="pl">P/L %</th><th>Current Val</th>' +
+      '</tr></thead><tbody>';
+
+    sorted.forEach(function(t){
+      var fee = t.fee || 0;
+      var gross = t.units * t.nav;
+      var net = t.type === "buy" ? gross + fee : gross - fee;
+      var pl = getTransactionPL(t, stats);
+
+      var plAmountStr = "—", plPctStr = "—", currentValStr = "—";
+      if(pl){
+        plAmountStr = (pl.amount >= 0 ? "+" : "") + fmt(pl.amount);
+        plPctStr = fmtPct(pl.pct);
+        if(pl.currentValue !== null) currentValStr = fmt(pl.currentValue);
+      }
+
+      var plColor = pl && pl.amount >= 0 ? 'var(--gain)' : (pl && pl.amount < 0 ? 'var(--loss)' : 'var(--ink-muted)');
+      var plPctColor = pl && pl.pct >= 0 ? 'var(--gain)' : (pl && pl.pct < 0 ? 'var(--loss)' : 'var(--ink-muted)');
+
+      tableHtml += '<tr>' +
+        '<td><strong>' + escapeHtml(t.fund) + '</strong></td>' +
+        '<td>' + t.date + '</td>' +
+        '<td><span class="type-badge type-' + t.type + '">' + (t.type === "buy" ? "Buy" : "Sell") + '</span></td>' +
+        '<td class="tnum">' + fmtUnits(t.units) + '</td>' +
+        '<td class="tnum">' + fmt(t.nav) + '</td>' +
+        '<td class="tnum">' + fmt(gross) + '</td>' +
+        '<td class="tnum">' + fmt(fee) + '</td>' +
+        '<td class="tnum">' + fmt(net) + '</td>' +
+        '<td class="tnum" style="color:' + plColor + '"><strong>' + plAmountStr + '</strong></td>' +
+        '<td class="tnum" style="color:' + plPctColor + '"><strong>' + plPctStr + '</strong></td>' +
+        '<td class="tnum">' + currentValStr + '</td>' +
+        '</tr>';
+    });
+
+    tableHtml += '</tbody></table></div>' +
+      '<div style="margin-top:12px; padding:10px; background:var(--paper-alt); border-radius:8px; font-size:0.75rem; color:var(--ink-soft); line-height:1.5;">' +
+      '<strong>Note:</strong> Buy P/L compares current value vs cost (incl. fee). Sell P/L shows realized gain/loss. P/L % requires current NAV to be set for buys.' +
+      '</div>';
+
+    card.innerHTML = tableHtml;
+    container.appendChild(card);
+
+    // Setup tx analytics table sorting
+    document.querySelectorAll("#txAnalyticsTable th[data-sort]").forEach(function(th){
+      th.addEventListener("click", function(){
+        var col = this.getAttribute("data-sort");
+        if(txAnalyticsSort.col === col){
+          txAnalyticsSort.dir = txAnalyticsSort.dir === "asc" ? "desc" : "asc";
+        } else {
+          txAnalyticsSort.col = col;
+          txAnalyticsSort.dir = "asc";
+        }
+        renderTransactionsPage();
+      });
+    });
+    updateSortIndicators("txAnalyticsTable", txAnalyticsSort);
+  }
+
+  // ===== INIT =====
+  if(!storageIsAvailable()){
+    var w0 = document.getElementById("storageWarning");
+    if(w0) w0.style.display = "block";
+  }
+  load();
+  render();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(e){ console.error("SW registration failed", e); });
+  });
+}
+</script>
+</body>
+</html>
+  background:var(--paper);border-radius:16px 16px 0 0;}
+header h1{margin:0;font-size:1.45rem;font-weight:700;letter-spacing:-0.3px;}
+header p{margin:6px 0 0;font-size:0.82rem;color:#A8B5BD;font-weight:400;}
+
+.hero-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin:-26px 16px 0;padding:22px 18px;position:relative;z-index:2;box-shadow:var(--shadow);
+}
+.hero-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;background:linear-gradient(90deg,var(--gold),var(--navy-2));}
+.hero-main{text-align:center;padding-bottom:16px;border-bottom:1px solid var(--line-light);margin-bottom:16px;}
+.hero-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink-muted);font-weight:700;margin-bottom:7px;}
+.hero-value{font-size:2.25rem;font-weight:800;letter-spacing:-0.7px;color:var(--ink);line-height:1.1;}
+.hero-delta{font-size:0.85rem;font-weight:600;margin-top:6px;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;}
+.hero-delta.pos{background:var(--gain-soft);color:var(--gain);}
+.hero-delta.neg{background:var(--loss-soft);color:var(--loss);}
+.hero-delta.neutral{background:var(--paper-alt);color:var(--ink-muted);}
 .hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;position:relative;}
 .hero-grid::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:var(--line-light);}
 .hero-item{text-align:center;}
